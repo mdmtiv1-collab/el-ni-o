@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Sobrevivência El Niño 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ============================================================ -->
+<!-- TRACKERS / PIXELS — cole seus scripts aqui [EDITAR]          -->
+<!-- Facebook Pixel / UTMify / Microsoft Clarity / GA4           -->
+<!-- ============================================================ -->
+
+<style>
+  /* ===================== TOKENS ===================== */
+  :root{
+    --storm-900:#0E0E10;      /* preto (texto/estrutura) */
+    --storm-800:#16161A;      /* preto secundário */
+    --storm-700:#F4F5F7;      /* cinza-claro (faixas/cards suaves) */
+    --storm-600:#5A5D66;      /* cinza médio */
+    --alert:#E11D2A;          /* vermelho — só detalhes/alertas */
+    --alert-dark:#B5111C;
+    --alert-soft:#FF5A63;
+    --warn:#E11D2A;
+    --cta:#16C75A;            /* verde — botões */
+    --cta-soft:#3FD978;
+    --cta-dark:#0FA347;
+    --ink:#16161A;            /* texto escuro sobre claro */
+    --muted:#6B6F78;          /* texto secundário */
+    --paper:#FFFFFF;          /* fundo de página branco */
+    --paper-soft:#EEF0F3;     /* fundo externo */
+    --line:#E4E7EC;           /* bordas suaves */
+    --ok:#16C75A;             /* verde dos checks */
+    --radius:18px;
+    --shadow:0 18px 44px -20px rgba(16,16,20,.22);
+    --maxw:560px;
+    --font-display:'Poppins',system-ui,sans-serif;
+    --font-body:'Poppins',system-ui,sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    background:var(--paper-soft);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;background:var(--paper);
+    box-shadow:0 0 60px -20px rgba(0,0,0,.25);overflow:hidden}
+  .pad{padding:38px 22px}
+  .center{text-align:center}
+
+  h1,h2,h3{font-family:var(--font-display);line-height:1.12;letter-spacing:-.01em}
+
+  /* ===================== TOP URGENCY BAR ===================== */
+  .urgency{
+    background:var(--alert);color:#fff;text-align:center;
+    font-weight:800;font-size:13px;letter-spacing:.03em;
+    padding:9px 12px;text-transform:uppercase;
+  }
+  .urgency .bolt{margin-right:5px}
+
+  /* ===================== HERO ===================== */
+  .hero{
+    background:linear-gradient(180deg,var(--storm-800),var(--storm-900));
+    color:#fff;padding:34px 22px 44px;position:relative;overflow:hidden;
+    border-bottom:3px solid var(--alert);
+  }
+  .hero>*{position:relative;z-index:2}
+  .badge{
+    display:inline-block;background:#FF6B00;color:#fff;
+    font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+    padding:8px 16px;border-radius:999px;margin-bottom:18px;
+  }
+  .hero h1{font-size:30px;font-weight:800;margin-bottom:14px}
+  .hero h1 .mark{color:#fff;text-decoration:underline;
+    text-decoration-color:var(--alert);text-underline-offset:5px;text-decoration-thickness:3px}
+  .watch{color:#fff;font-weight:600;font-size:15px;
+    display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;opacity:.9}
+  .watch .chev{display:block;font-size:22px;animation:bob 1.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+  /* ===================== VSL ===================== */
+  .vsl{
+    position:relative;margin:20px auto 0;max-width:330px;border-radius:26px;
+    background:#000;aspect-ratio:9/16;overflow:hidden;
+    border:5px solid #26262b;box-shadow:var(--shadow);cursor:pointer;
+  }
+  .vsl video,.vsl .poster{width:100%;height:100%;object-fit:cover}
+  .vsl .poster{position:absolute;inset:0;
+    background:linear-gradient(160deg,#26262b,#0E0E10);
+    display:flex;align-items:center;justify-content:center;color:#6B6F78;font-size:13px}
+  .sound-overlay{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:8px;
+    background:rgba(14,14,16,.45);backdrop-filter:blur(2px);
+    color:#fff;text-align:center;z-index:3;
+  }
+  .sound-overlay .pill{
+    background:var(--alert);color:#fff;padding:16px 22px;border-radius:16px;
+    font-weight:800;display:flex;flex-direction:column;align-items:center;gap:6px;
+    box-shadow:0 10px 30px -6px rgba(225,29,42,.7);
+  }
+  .sound-overlay .pill .ic{font-size:26px}
+  .sound-overlay small{font-size:13px;opacity:.85}
+
+  /* segmentation pills */
+  .segs{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+  .seg{
+    background:rgba(255,255,255,.06);color:#EAF1FB;border:1px solid rgba(255,255,255,.14);
+    border-radius:999px;
+    padding:13px 20px;font-weight:600;font-size:15px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    backdrop-filter:blur(4px);
+  }
+  .seg .ck{color:var(--ok);font-weight:900}
+
+  /* ===================== CTA ===================== */
+  .cta{
+    display:block;width:100%;border:none;cursor:pointer;text-decoration:none;
+    background:linear-gradient(180deg,var(--cta-soft),var(--cta));
+    color:#04240F;font-family:var(--font-display);font-weight:800;
+    font-size:19px;letter-spacing:.02em;text-transform:uppercase;
+    padding:20px 18px;border-radius:999px;text-align:center;
+    box-shadow:0 0 0 0 rgba(22,199,90,.55),0 16px 30px -10px rgba(22,199,90,.6);
+    animation:pulse 2.2s ease-in-out infinite;
+    transition:transform .15s, box-shadow .15s;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(22,199,90,.5),0 16px 30px -10px rgba(22,199,90,.55)}
+    70%{box-shadow:0 0 0 16px rgba(22,199,90,0),0 16px 30px -10px rgba(22,199,90,.55)}
+    100%{box-shadow:0 0 0 0 rgba(22,199,90,0),0 16px 30px -10px rgba(22,199,90,.55)}
+  }
+  .cta:hover{transform:translateY(-2px)}
+  .cta:active{transform:translateY(0)}
+  .cta-sub{margin-top:14px;text-align:center;font-size:11.5px;font-weight:700;
+    letter-spacing:.05em;color:rgba(244,236,236,.7);text-transform:uppercase}
+  .hero .cta-block{margin-top:26px}
+
+  /* ===================== PROVA SOCIAL ===================== */
+  .eyebrow{color:var(--alert);font-weight:800;font-size:13px;
+    letter-spacing:.12em;text-transform:uppercase;text-align:center;margin-bottom:8px}
+  .sec-title{font-size:25px;font-weight:800;text-align:center;color:var(--ink);margin-bottom:10px}
+  .rule{width:54px;height:4px;background:var(--alert);border-radius:4px;margin:0 auto 14px}
+  .sec-note{text-align:center;color:var(--muted);font-size:14px;margin-bottom:22px}
+
+  .proof-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:4px 2px 10px;-webkit-overflow-scrolling:touch;cursor:grab}
+  .proof-track::-webkit-scrollbar{display:none}
+  .proof-card{
+    flex:0 0 86%;scroll-snap-align:center;background:var(--storm-700);
+    border:1px solid var(--line);
+    border-radius:22px;padding:20px 18px;color:var(--ink);
+    display:flex;flex-direction:column;
+  }
+  .bubble{border:1px solid var(--line);border-radius:16px;padding:11px 14px;margin-bottom:8px;
+    font-size:13.5px;line-height:1.4;max-width:85%}
+  .bubble.in{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+  .bubble.out{background:#D9FDD3;align-self:flex-end;border-bottom-right-radius:4px;color:#0b2512}
+  .proof-card .who{text-align:center;color:var(--muted);font-size:12px;margin-top:4px}
+  .dots{display:flex;gap:7px;justify-content:center;margin-top:16px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:#CFD4DA;display:block}
+  .dots i.on{background:var(--alert);width:22px;border-radius:6px}
+
+  /* ===================== O QUE VOCÊ RECEBE ===================== */
+  .feat{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+  .feat-card{
+    border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;
+    display:flex;gap:14px;align-items:flex-start;background:#fff;
+    box-shadow:0 6px 18px -14px rgba(16,16,20,.3);
+  }
+  .feat-card .ic{width:46px;height:46px;border-radius:12px;flex:0 0 46px;
+    display:flex;align-items:center;justify-content:center;font-size:22px}
+  .feat-card h3{font-size:17px;margin-bottom:4px;color:var(--ink)}
+  .feat-card p{font-size:13.5px;color:var(--muted)}
+  .fc1 .ic{background:#FDE7E9;color:var(--alert)}
+  .fc2 .ic{background:#E2F7EC;color:var(--cta-dark)}
+  .fc3 .ic{background:#FFF1DC;color:#C98A1A}
+  .fc4 .ic{background:#ECEEF1;color:var(--storm-600)}
+
+  /* ===================== BÔNUS ===================== */
+  .bonus{background:var(--storm-900);
+    color:#fff;padding:40px 22px}
+  .bonus .tag{display:inline-block;background:var(--alert);color:#fff;
+    font-weight:800;font-size:12px;padding:6px 16px;border-radius:999px;
+    text-transform:uppercase;letter-spacing:.03em}
+  .bonus h2{font-size:24px;font-weight:800;margin:14px 0 24px}
+  .bonus-card{background:#fff;color:var(--ink);border:1px solid var(--line);
+    border-left:4px solid var(--alert);
+    border-radius:14px;padding:16px;display:flex;gap:14px;margin-bottom:16px;text-align:left}
+  .bonus-card .gift{width:46px;height:46px;border-radius:12px;background:#FDE7E9;
+    color:var(--alert);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 46px}
+  .bonus-card .num{display:inline-block;background:var(--ink);color:#fff;
+    font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:.05em;margin-bottom:6px}
+  .bonus-card h4{font-size:16px;color:var(--ink);margin-bottom:4px}
+  .bonus-card p{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .bonus-card .val{font-size:13.5px;font-weight:800;color:var(--ink)}
+  .bonus-card .val s{color:#aaa;font-weight:600}
+  .bonus-card .val em{color:var(--cta-dark);font-style:normal}
+
+  /* ===================== ENTREGA WHATSAPP ===================== */
+  .deliver{padding:38px 22px}
+  .deliver .box{border:1px solid var(--line);background:#fff;border-radius:22px;padding:30px 22px;text-align:center;
+    box-shadow:0 10px 30px -20px rgba(16,16,20,.3)}
+  .deliver .wa{width:62px;height:62px;border-radius:18px;background:var(--cta);
+    color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 16px}
+  .deliver h3{font-size:19px;color:var(--ink);line-height:1.3}
+  .deliver h3 span{color:var(--cta-dark);display:block}
+  .deliver p{color:var(--muted);font-size:14px;margin-top:8px}
+
+  /* ===================== PREÇOS / OFERTA ===================== */
+  .pricing{padding:40px 22px;
+    background:linear-gradient(180deg,var(--storm-800),var(--storm-900));}
+  .offer-title{font-size:25px;font-weight:800;text-align:center;color:#fff;margin-bottom:8px}
+  .offer-sub{text-align:center;color:#B7BCC4;font-size:14px;max-width:460px;margin:0 auto 28px}
+
+  /* grid: lado a lado no desktop, empilhado no mobile */
+  .offer-grid{display:grid;grid-template-columns:1fr;gap:38px;align-items:start;max-width:440px;margin:0 auto}
+
+  .plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 20px;
+    position:relative;box-shadow:var(--shadow)}
+  .plan.popular{border-color:var(--alert);border-width:2px;
+    box-shadow:0 0 0 1px rgba(225,29,42,.25), 0 22px 55px -18px rgba(225,29,42,.6)}
+
+  .plan .ribbon{position:absolute;top:14px;right:14px;
+    background:var(--alert);color:#fff;font-weight:800;font-size:11px;
+    padding:6px 14px;border-radius:8px;letter-spacing:.05em;white-space:nowrap;
+    text-transform:uppercase;z-index:3}
+
+  /* selo de garantia no card destaque */
+  .plan .seal-badge{position:absolute;top:-42px;left:-24px;
+    width:108px;height:108px;z-index:3;
+    filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+  .plan.popular{padding-top:50px}
+
+  .choosing{text-align:center;font-size:11px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--alert);margin-bottom:6px}
+  .plan h3{text-align:center;font-size:21px;color:var(--ink);margin-bottom:6px;line-height:1.2}
+  .plan-desc{text-align:center;font-size:13px;color:var(--muted);margin-bottom:18px;
+    max-width:300px;margin-left:auto;margin-right:auto}
+
+  /* preço */
+  .price{text-align:center;margin-bottom:20px}
+  .price .price-label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .price .old{display:block;color:#aab0b8;text-decoration:line-through;font-size:14px;margin-bottom:2px}
+  .price .now{font-family:var(--font-display);font-weight:800;font-size:42px;color:var(--cta-dark);line-height:1}
+  .price .now small{font-size:18px;font-weight:700;color:var(--ink);vertical-align:super;margin-right:2px}
+  .price .off{display:inline-block;background:var(--alert);color:#fff;font-weight:800;
+    font-size:12px;padding:3px 10px;border-radius:8px;margin-left:6px;vertical-align:middle}
+
+  /* grid de features 2 colunas */
+  .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+  .fitem{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink);
+    background:var(--storm-700);border:1px solid var(--line);border-radius:10px;padding:10px 11px;line-height:1.35}
+  .fitem::before{content:"✓";color:var(--cta-dark);font-weight:900;flex:0 0 auto}
+  .fitem-full{grid-column:1 / -1}
+  .fitem-highlight{grid-column:1 / -1;background:var(--alert);border-color:var(--alert);
+    color:#fff;font-weight:700;font-size:13px;box-shadow:0 8px 18px -10px rgba(225,29,42,.6)}
+  .fitem-highlight::before{content:"⚡";color:#fff}
+
+  /* caixa de bônus */
+  .bonus-box{border:1px solid var(--alert);border-radius:14px;padding:14px 14px 6px;
+    margin-bottom:16px;background:#FFF7F7}
+  .bonus-box-title{font-size:13px;font-weight:800;color:var(--alert-dark);
+    text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px}
+  .bonus-box-note{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.4}
+  .bitem{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink);margin-bottom:8px;line-height:1.35}
+  .bitem::before{content:"✓";color:var(--alert);font-weight:900;flex:0 0 auto}
+  .bitem .btag{color:var(--alert-dark);font-weight:800;margin-right:2px;white-space:nowrap}
+
+  /* faixa whatsapp */
+  .wa-strip{border:1px dashed var(--cta);border-radius:14px;padding:14px;margin-bottom:18px;
+    background:#F3FBF6;text-align:center}
+  .wa-strip-title{font-size:12px;font-weight:800;color:var(--cta-dark);
+    text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+  .wa-strip p{font-size:12.5px;color:var(--muted);line-height:1.4}
+
+  .plan .secure{text-align:center;font-size:11px;font-weight:600;color:var(--muted);margin-top:12px;letter-spacing:.02em}
+
+  /* ===================== FAQ ===================== */
+  .faq{padding:40px 22px}
+  .faq h2{font-size:25px;font-weight:800;text-align:center;color:var(--ink);margin-bottom:26px}
+  .acc{border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden;background:#fff}
+  .acc summary{list-style:none;cursor:pointer;padding:18px 18px;font-weight:700;
+    font-size:15px;color:var(--ink);display:flex;justify-content:space-between;
+    align-items:center;gap:12px}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary .arrow{transition:transform .25s;color:var(--alert);flex:0 0 auto}
+  .acc[open] summary .arrow{transform:rotate(180deg)}
+  .acc .body{padding:0 18px 18px;font-size:14px;color:var(--muted)}
+
+  /* ===================== GARANTIA ===================== */
+  .guarantee{background:var(--storm-900);
+    color:#fff;padding:48px 24px;text-align:center}
+  .seal{width:140px;height:140px;margin:0 auto 22px;border-radius:50%;
+    background:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border:4px solid var(--cta);box-shadow:0 16px 40px -14px rgba(22,199,90,.5);color:var(--ink)}
+  .seal .big{font-family:var(--font-display);font-weight:800;font-size:44px;line-height:.9;color:var(--cta-dark)}
+  .seal .lbl{font-weight:800;font-size:13px;letter-spacing:.15em}
+  .seal .ring{font-size:10px;font-weight:700;letter-spacing:.2em;opacity:.6}
+  .guarantee h2{font-size:24px;font-weight:800;margin-bottom:14px}
+  .guarantee p{font-size:14.5px;color:#B7BCC4;max-width:440px;margin:0 auto}
+
+  /* footer */
+  .foot{background:var(--storm-900);color:#7c8089;
+    text-align:center;font-size:12px;padding:26px 22px;border-top:1px solid rgba(255,255,255,.06)}
+  .foot a{color:#aab0b8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- URGENCY BAR -->
+  <div class="urgency"><span class="bolt">⚡</span> OFERTA VÁLIDA SOMENTE HOJE, <span id="data-atual"></span></div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="center">
+      <span class="badge">⚠️ ONU alerta para retorno do El Niño</span>
+      <h1>O fenômeno que devastou cidades em 2024 <span class="mark">vai se repetir em 2026</span> com mais força.</h1>
+      <div class="watch">Assista o vídeo abaixo
+        <span class="chev">↓</span>
+      </div>
+    </div>
+
+    <!-- VSL -->
+    <div class="vsl" id="vsl">
+      <script src="https://fast.wistia.com/player.js" async></script>
+      <script src="https://fast.wistia.com/embed/cokrblu5i8.js" async type="module"></script>
+      <style>
+        wistia-player[media-id='cokrblu5i8']:not(:defined) {
+          background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/cokrblu5i8/swatch');
+          display: block;
+          filter: blur(5px);
+          padding-top:177.78%;
+        }
+      </style>
+      <wistia-player media-id="cokrblu5i8" aspect="0.5625"></wistia-player>
+    </div>
+
+    <!-- SEGMENTAÇÃO -->
+    <div class="segs">
+      <div class="seg"><span class="ck">✔</span> Para quem mora no Sul (risco de enchentes)</div>
+      <div class="seg"><span class="ck">✔</span> Para quem mora no Nordeste/Norte (seca)</div>
+      <div class="seg"><span class="ck">✔</span> Para quem mora no Sudeste (calor e apagões)</div>
+      <div class="seg"><span class="ck">✔</span> Para famílias em áreas urbanas e rurais</div>
+    </div>
+
+    <div class="cta-block">
+      <a href="#planos" class="cta">QUERO PROTEGER MINHA FAMÍLIA</a>
+      <div class="cta-sub">🔒 Compra 100% Segura · Acesso Imediato · Garantia 7 Dias</div>
+    </div>
+  </header>
+
+  <!-- PROVA SOCIAL -->
+  <section class="pad">
+    <div class="eyebrow">Provas Reais</div>
+    <h2 class="sec-title">O que as pessoas estão falando sobre o protocolo</h2>
+    <div class="rule"></div>
+    <p class="sec-note">Conversas reais de quem já está se antecipando.</p>
+ 
+    <div class="proof-track" id="proofTrack">
+      <!-- Depoimento 1 -->
+      <div class="proof-card" style="padding: 0; background: transparent; border: none;">
+        <img src="depoimento1.png" alt="Depoimento 1" style="width: 100%; border-radius: 22px; display: block;">
+      </div>
+      <!-- Depoimento 2 -->
+      <div class="proof-card" style="padding: 0; background: transparent; border: none;">
+        <img src="depoimento2.jpg" alt="Depoimento 2" style="width: 100%; border-radius: 22px; display: block;">
+      </div>
+      <!-- Depoimento 3 -->
+      <div class="proof-card" style="padding: 0; background: transparent; border: none;">
+        <img src="depoimento3.png" alt="Depoimento 3" style="width: 100%; border-radius: 22px; display: block;">
+      </div>
+      <!-- Depoimento 4 -->
+      <div class="proof-card" style="padding: 0; background: transparent; border: none;">
+        <img src="depoimento4.jpg" alt="Depoimento 4" style="width: 100%; border-radius: 22px; display: block;">
+      </div>
+      <!-- Depoimento 5 -->
+      <div class="proof-card" style="padding: 0; background: transparent; border: none;">
+        <img src="depoimento5.png" alt="Depoimento 5" style="width: 100%; border-radius: 22px; display: block;">
+      </div>
+      <!-- Depoimento 6 -->
+      <div class="proof-card" style="padding: 0; background: transparent; border: none;">
+        <img src="depoimento6.png" alt="Depoimento 6" style="width: 100%; border-radius: 22px; display: block;">
+      </div>
+      <!-- Depoimento 7 -->
+      <div class="proof-card" style="padding: 0; background: transparent; border: none;">
+        <img src="depoimento7.png" alt="Depoimento 7" style="width: 100%; border-radius: 22px; display: block;">
+      </div>
+      <!-- Depoimento 8 -->
+      <div class="proof-card" style="padding: 0; background: transparent; border: none;">
+        <img src="depoimento8.png" alt="Depoimento 8" style="width: 100%; border-radius: 22px; display: block;">
+      </div>
+      <!-- Depoimento 9 -->
+      <div class="proof-card" style="padding: 0; background: transparent; border: none;">
+        <img src="depoimento9.png" alt="Depoimento 9" style="width: 100%; border-radius: 22px; display: block;">
+      </div>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- O QUE VOCÊ VAI RECEBER -->
+  <section class="pad" style="padding-top:8px">
+    <h2 class="sec-title">O Que Você Vai Receber</h2>
+    <div class="rule"></div>
+    <div class="feat">
+      <div class="feat-card fc1">
+        <div class="ic">📘</div>
+        <div><h3>Guia Completo em PDF</h3>
+        <p>O passo a passo de preparação para enchentes, secas e falta de abastecimento durante o El Niño de 2026.</p></div>
+      </div>
+      <div class="feat-card fc2">
+        <div class="ic">🧰</div>
+        <div><h3>Checklist do Kit de Emergência</h3>
+        <p>Lista exata do que estocar de água, comida, energia e remédios — com quantidades por número de pessoas.</p></div>
+      </div>
+      <div class="feat-card fc3">
+        <div class="ic">🗺️</div>
+        <div><h3>Plano por Região</h3>
+        <p>Orientações específicas pra quem está em área de enchente, seca ou apagão. Você sabe exatamente o que fazer.</p></div>
+      </div>
+      <div class="feat-card fc4">
+        <div class="ic">♾️</div>
+        <div><h3>Acesso Vitalício</h3>
+        <p>Compre uma vez e tenha pra sempre, com todas as atualizações futuras incluídas. Sem mensalidade.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTREGA -->
+  <section class="deliver">
+    <div class="box">
+      <div class="wa">✆</div>
+      <h3>APÓS A COMPRA, VOCÊ RECEBE<span>IMEDIATAMENTE NO WHATSAPP!</span></h3>
+      <p>Acesso instantâneo a todo o material para você começar a se preparar agora mesmo.</p>
+    </div>
+  </section>
+
+  <!-- PREÇOS / OFERTA -->
+  <section class="pricing" id="planos">
+    <div class="eyebrow">ESCOLHA SEU KIT</div>
+    <h2 class="offer-title">Qual nível de proteção faz mais sentido pra você?</h2>
+    <p class="offer-sub">Comece pelo guia essencial ou garanta a proteção completa, com todos os bônus e a garantia estendida.</p>
+
+    <div class="offer-grid">
+
+      <!-- ===== CARD 1 — BÁSICO ===== -->
+      <div class="plan">
+        <div class="choosing">VOCÊ ESTÁ ESCOLHENDO</div>
+        <h3>Kit Proteção Essencial 2026</h3>
+        <p class="plan-desc">O guia principal pra preparar sua família antes do El Niño chegar.</p>
+
+        <div class="price">
+          <span class="price-label">HOJE POR APENAS</span>
+          <span class="now"><small>R$</small> 14,90</span>
+        </div>
+
+        <div class="feat-grid">
+          <span class="fitem fitem-highlight">Protocolo El Niño 7 Dias</span>
+          <span class="fitem">Água em Alerta — Plano El Niño</span>
+          <span class="fitem">Apagão no Calor — Plano El Niño</span>
+          <span class="fitem">Checklist Imprimível de Geladeira</span>
+          <span class="fitem">Família em Alerta — Protocolo El Niño</span>
+          <span class="fitem">Mapa de Prioridade por Região</span>
+          <span class="fitem">Itens necessários para sua casa</span>
+          <span class="fitem fitem-full">Como organizar sua casa</span>
+        </div>
+
+        <div class="bonus-box">
+          <div class="bonus-box-title">★ BÔNUS INCLUSOS</div>
+          <span class="bitem">Alimentação Necessária no El Niño</span>
+          <span class="bitem">Guia de Sobrevivencialismo Completo</span>
+          <span class="bitem">Recomendações para compras, armazenamento e consumo</span>
+        </div>
+
+        <div class="wa-strip">
+          <div class="wa-strip-title">ENVIO RÁPIDO PELO WHATSAPP</div>
+          <p>Após a compra, o acesso ao material é enviado direto no seu WhatsApp.</p>
+        </div>
+
+        <!-- Link de checkout [EDITAR] -->
+        <a href="[EDITAR-LINK-CHECKOUT-BASICO]" class="cta">⬇ COMPRAR POR R$ 14,90</a>
+        <div class="secure">⛨ 7 DIAS DE GARANTIA</div>
+      </div>
+
+      <!-- ===== CARD 2 — COMPLETO (DESTAQUE) ===== -->
+      <div class="plan popular">
+        <div class="ribbon">MAIS COMPLETO</div>
+        <img class="seal-badge" src="selo-garantia-30dias.png" alt="Selo de garantia de 30 dias">
+        <div class="choosing">VOCÊ ESTÁ ESCOLHENDO</div>
+        <h3>Kit Proteção Total da Família 2026</h3>
+        <p class="plan-desc">A preparação completa pra qualquer cenário do El Niño, com todos os bônus e garantia estendida.</p>
+
+        <div class="price">
+          <span class="old">De R$ 67,00</span>
+          <span class="price-label">HOJE POR APENAS</span>
+          <span class="now"><small>R$</small> 21,90</span>
+        </div>
+
+        <div class="feat-grid">
+          <span class="fitem fitem-highlight">Protocolo El Niño 7 Dias</span>
+          <span class="fitem">Água em Alerta — Plano El Niño</span>
+          <span class="fitem">Apagão no Calor — Plano El Niño</span>
+          <span class="fitem">Checklist Imprimível de Geladeira</span>
+          <span class="fitem">Família em Alerta — Protocolo El Niño</span>
+          <span class="fitem">Mapa de Prioridade por Região</span>
+          <span class="fitem">Itens necessários para sua casa</span>
+          <span class="fitem fitem-full">Como organizar sua casa</span>
+        </div>
+
+        <div class="bonus-box">
+          <div class="bonus-box-title">★ BÔNUS EXCLUSIVOS INCLUSOS</div>
+          <p class="bonus-box-note">Os bônus abaixo só estão disponíveis no Kit Proteção Total — não acompanham o plano essencial.</p>
+          <span class="bitem"><b class="btag">BÔNUS:</b> Controle de Estoque</span>
+          <span class="bitem"><b class="btag">BÔNUS:</b> Lista Família com Criança</span>
+          <span class="bitem"><b class="btag">BÔNUS:</b> Lista Família com Idosos</span>
+          <span class="bitem"><b class="btag">BÔNUS:</b> Manual de Economia de Água</span>
+          <span class="bitem"><b class="btag">BÔNUS:</b> Lista Família com Pets</span>
+        </div>
+
+        <div class="wa-strip">
+          <div class="wa-strip-title">ENVIO RÁPIDO PELO WHATSAPP</div>
+          <p>Após a compra, o acesso ao material é enviado direto no seu WhatsApp.</p>
+        </div>
+
+        <!-- Link de checkout [EDITAR] -->
+        <a href="[EDITAR-LINK-CHECKOUT-COMPLETO]" class="cta">⬇ COMPRAR POR R$ 21,90</a>
+        <div class="secure">⛨ GARANTIA ESTENDIDA DE 30 DIAS</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>Perguntas frequentes</h2>
+
+    <details class="acc">
+      <summary>Como recebo o material depois de comprar? <span class="arrow">⌄</span></summary>
+      <div class="body">[EDITAR] Logo após a confirmação do pagamento, você recebe o acesso imediatamente no seu WhatsApp e/ou e-mail.</div>
+    </details>
+    <details class="acc">
+      <summary>Serve pra qualquer região do Brasil? <span class="arrow">⌄</span></summary>
+      <div class="body">[EDITAR] Sim. O guia tem um plano de ação específico para áreas de enchente, seca e apagão, cobrindo todas as regiões.</div>
+    </details>
+    <details class="acc">
+      <summary>E se eu não gostar? <span class="arrow">⌄</span></summary>
+      <div class="body">[EDITAR] Você tem 7 dias de garantia. Se não gostar, devolvemos 100% do seu dinheiro, sem perguntas.</div>
+    </details>
+    <details class="acc">
+      <summary>Preciso comprar equipamentos caros pra aplicar? <span class="arrow">⌄</span></summary>
+      <div class="body">[EDITAR] Não. O guia prioriza soluções acessíveis e itens de baixo custo que você já pode ter em casa.</div>
+    </details>
+  </section>
+
+  <footer class="foot">
+    [EDITAR] © 2026 — Todos os direitos reservados.<br>
+    Este produto não substitui orientações de defesa civil ou autoridades oficiais.
+  </footer>
+
+</div>
+
+<script>
+  /* ===== VSL: ativar som no clique ===== */
+  function ativarSom(){
+    var v=document.getElementById('vslVideo');
+    var ov=document.getElementById('soundOverlay');
+    if(!v) return;
+    v.muted=false;
+    var p=v.play();
+    if(p!==undefined){p.catch(function(){});}
+    ov.style.display='none';
+  }
+  // tenta dar play mudo no autoplay
+  window.addEventListener('load',function(){
+    var v=document.getElementById('vslVideo');
+    if(v){var p=v.play();if(p!==undefined){p.catch(function(){});}}
+  });
+
+  /* ===== Dots e Arraste do carrossel de prova social ===== */
+  (function(){
+    var track=document.getElementById('proofTrack');
+    var dots=document.querySelectorAll('#dots i');
+    if(!track) return;
+
+    // Atualiza a posição dos dots conforme o scroll
+    track.addEventListener('scroll',function(){
+      var i=Math.round(track.scrollLeft/(track.scrollWidth/dots.length));
+      dots.forEach(function(d,n){d.classList.toggle('on',n===i)});
+    });
+
+    // Navegar ao clicar nos dots
+    dots.forEach(function(dot, idx){
+      dot.style.cursor = 'pointer';
+      dot.addEventListener('click', function(){
+        var targetScroll = (track.scrollWidth / dots.length) * idx;
+        track.scrollTo({ left: targetScroll, behavior: 'smooth' });
+      });
+    });
+
+    // Habilitar clique e arraste com mouse (Desktop)
+    var isDown = false;
+    var startX;
+    var scrollLeft;
+
+    track.addEventListener('mousedown', function(e) {
+      isDown = true;
+      startX = e.pageX - track.offsetLeft;
+      scrollLeft = track.scrollLeft;
+      track.style.scrollSnapType = 'none';
+      track.style.cursor = 'grabbing';
+    });
+
+    track.addEventListener('mouseleave', function() {
+      if (isDown) {
+        isDown = false;
+        track.style.scrollSnapType = 'x mandatory';
+        track.style.cursor = 'grab';
+      }
+    });
+
+    track.addEventListener('mouseup', function() {
+      isDown = false;
+      track.style.scrollSnapType = 'x mandatory';
+      track.style.cursor = 'grab';
+    });
+
+    track.addEventListener('mousemove', function(e) {
+      if(!isDown) return;
+      e.preventDefault();
+      var x = e.pageX - track.offsetLeft;
+      var walk = (x - startX) * 1.5; // Fator de velocidade
+      track.scrollLeft = scrollLeft - walk;
+    });
+
+    // ===== Rolagem automática =====
+    var autoplayInterval;
+    var currentIndex = 0;
+    var totalCards = dots.length;
+    var isPaused = false;
+
+    function getCardWidth() {
+      var card = track.querySelector('.proof-card');
+      if (!card) return 0;
+      return card.offsetWidth + 14; // 14 = gap
+    }
+
+    function goToNext() {
+      if (isPaused) return;
+      currentIndex = (currentIndex + 1) % totalCards;
+      track.scrollTo({ left: getCardWidth() * currentIndex, behavior: 'smooth' });
+    }
+
+    function startAutoplay() {
+      clearInterval(autoplayInterval);
+      autoplayInterval = setInterval(goToNext, 3500);
+    }
+
+    function pauseAutoplay() {
+      isPaused = true;
+      clearInterval(autoplayInterval);
+    }
+
+    function resumeAutoplay() {
+      isPaused = false;
+      startAutoplay();
+    }
+
+    // Atualiza o índice atual baseado no scroll manual
+    track.addEventListener('scroll', function() {
+      var cardW = getCardWidth();
+      if (cardW > 0) currentIndex = Math.round(track.scrollLeft / cardW);
+    });
+
+    // Pausa ao interagir e retoma após 5s
+    track.addEventListener('mousedown', function() { pauseAutoplay(); });
+    track.addEventListener('touchstart', function() { pauseAutoplay(); }, { passive: true });
+    track.addEventListener('mouseup', function() { setTimeout(resumeAutoplay, 5000); });
+    track.addEventListener('touchend', function() { setTimeout(resumeAutoplay, 5000); });
+
+    // Inicia o autoplay
+    startAutoplay();
+
+  })();
+
+  /* ===== Data atual dinâmica ===== */
+  (function(){
+    var elem = document.getElementById('data-atual');
+    if(elem){
+      var hoje = new Date();
+      var dia = String(hoje.getDate()).padStart(2, '0');
+      var mes = String(hoje.getMonth() + 1).padStart(2, '0');
+      var ano = hoje.getFullYear();
+      elem.textContent = dia + '/' + mes + '/' + ano;
+    }
+  })();
+</script>
+</body>
+</html>
